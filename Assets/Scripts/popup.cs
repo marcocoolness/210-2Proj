@@ -7,72 +7,32 @@ public class popup : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     RectTransform position,skillpos;
-    float moveinypos = -40f;
-    float moveoutypos = -80f;
+    float moveinypos = -14f;
+    float moveoutypos = -50f;
     Vector2 posref;
     TMP_Text text;
     PlayerMovement playerid;
     GameObject HiArcRef, StopCheck, Point, skillmeter, Scene1;
-    string[] textToType11= { "" };
+    string sceneName;
+    private string[] textToType11;
 
     void Start()
     {
         //System.Array.Clear(textToType11, 0, textToType11.Length);
         //System.Array.Resize(ref textToType11, 1);
-        string[] textToType11 = { "Who would you like to meet with?" };
-        DontDestroyOnLoad(GameObject.Find("Canvas"));
+        textToType11 = new string[] { "Who would you like to meet with?" };
+        //DontDestroyOnLoad(GameObject.Find("Canvas"));
         Scene currentScene = SceneManager.GetActiveScene();
-        string sceneName = currentScene.name;
+        sceneName = currentScene.name;
         position = GetComponent<RectTransform>();
         posref=position.anchoredPosition;//Debug.Log(position.anchoredPosition);
         position.anchoredPosition = new Vector2(posref.x, moveoutypos);
         text = GetComponentInChildren<TMP_Text>();
+        skillmeter = GameObject.Find("skillcheck");
         StopCheck=GameObject.Find("pie");
         Point=GameObject.Find("pointer");
-        skillmeter = GameObject.Find("skillcheck");
         Scene1 = GameObject.Find("Triangle");
-        //DontDestroyOnLoad(StopCheck.gameObject);
-        //DontDestroyOnLoad(Point.gameObject);
-        //DontDestroyOnLoad(skillmeter.gameObject);
-        //DontDestroyOnLoad(text.gameObject);
-        //DontDestroyOnLoad(Scene1.gameObject);
         skillpos = skillmeter.GetComponent<RectTransform>();
-        if (sceneName == "OutsideScene")
-        {
-            System.Array.Clear(textToType11, 0, textToType11.Length);
-            System.Array.Resize(ref textToType11, 20);
-            textToType11[0]="Hello Alexander!";
-            textToType11[1]="Hello Jack, how's your day going?";
-            textToType11[2]="My day could get better, I've just been focusing on my daily tasks is all!";
-            textToType11[3]="Oh really? What makes you say that?";
-            textToType11[4]="Well...";
-            textToType11[5] = "I've been... thinking about things that's been making me feel like I have to be aware of my concious at all times...";
-            textToType11[6] = "Hmm... That sounds interesting...";
-            textToType11[7] = "You know, I've been having somewhat of the same feeling as you";
-            textToType11[8] = "Oh, that so?";
-            textToType11[9] = "Yeah, I'd always have these thoughts that'd traverse in my mind.";
-            textToType11[10] = "Hello Alexander!";
-            textToType11[11] = "Hello Jack, how's your day going?";
-            textToType11[12] = "My day could get better, I've just been focusing on my daily tasks is all!";
-            textToType11[13] = "Oh really? What makes you say that?";
-            textToType11[14] = "Well...";
-            textToType11[15] = "I've been... thinking about things that's been making me feel like I have to be aware of my concious at all times...";
-            textToType11[16] = "Hmm... That sounds interesting...";
-            textToType11[17] = "You know, I've been having somewhat of the same feeling as you";
-            textToType11[18] = "Oh, that so?";
-            textToType11[19] = "Yeah, I'd always have these thoughts that'd traverse in my mind.";
-            string buffer = "";
-            foreach (string textToType in textToType11)
-            {
-                buffer = buffer + " " + textToType;
-                }
-                Debug.Log(buffer);
-            HiArcRef = GameObject.Find("Player");
-        if (HiArcRef!=null)
-        {
-            playerid=HiArcRef.GetComponent<PlayerMovement>();
-        }
-        }
     }
 
     // Update is called once per frame
@@ -80,6 +40,44 @@ public class popup : MonoBehaviour
     {
         //skillpos.anchoredPosition=new Vector2(0f,0f);
         //StartCoroutine(Skillcheck(1f));
+        if (sceneName == "OutsideScene")
+        {
+            System.Array.Clear(textToType11, 0, textToType11.Length);
+            System.Array.Resize(ref textToType11, 20);
+            textToType11 = new string[]{
+                "Hello Alexander!",
+            "Hello Jack, how's your day going?",
+            "My day could get better, I've just been focusing on my daily tasks is all!",
+            "Oh really? What makes you say that?",
+            "Well...",
+            "I've been... thinking about things that's been making me feel like I have to be aware of my concious at all times...",
+            "Hmm... That sounds interesting...",
+            "You know, I've been having somewhat of the same feeling as you",
+            "Oh, that so?",
+            "Yeah, I'd always have these thoughts that'd traverse in my mind.",
+            "Hello Alexander!",
+            "Hello Jack, how's your day going?",
+            "My day could get better, I've just been focusing on my daily tasks is all!",
+            "Oh really? What makes you say that?",
+            "Well...",
+            "I've been... thinking about things that's been making me feel like I have to be aware of my concious at all times...",
+            "Hmm... That sounds interesting...",
+            "You know, I've been having somewhat of the same feeling as you",
+            "Oh, that so?",
+            "Yeah, I'd always have these thoughts that'd traverse in my mind."
+            };
+            string buffer = "";
+            foreach (string textToType in textToType11)
+            {
+                buffer = buffer + " " + textToType;
+                }
+                Debug.Log(buffer);
+            HiArcRef = GameObject.Find("Player");Debug.Log(HiArcRef);
+        if (HiArcRef!=null)
+        {
+            playerid=HiArcRef.GetComponent<PlayerMovement>();Debug.Log(playerid);
+        }
+        }
           StartCoroutine(DelayedAction());
           //transform
     }
@@ -130,7 +128,7 @@ public class popup : MonoBehaviour
             yield return new WaitForSeconds(.05f);
         }
         if (textref.Length!=1){
-        float triangleposy=-15f;
+        float triangleposy=0f;
         float alpha=0f;
         do
         {
@@ -139,13 +137,14 @@ public class popup : MonoBehaviour
                 if (GetColor!=null) {
                 Color colorchange = new Color(GetColor.color.r, GetColor.color.g, GetColor.color.b, alpha);
                 GetColor.color=colorchange;}
-            if (triangleposy<-20)
+            if (triangleposy<-5)
             {
-triangleposy=-15f;
+triangleposy=0f;
             }
             RectTransform position2 = Scene1.GetComponent<RectTransform>();
         Vector2 posref2=position2.anchoredPosition;//Debug.Log(position.anchoredPosition);
         position2.anchoredPosition = new Vector2(posref2.x, triangleposy);
+        alpha+=4f;
            yield return new WaitForSeconds(.01f); 
         }
         while (!playerid.interactable);
