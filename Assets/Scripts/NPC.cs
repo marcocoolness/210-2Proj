@@ -32,6 +32,9 @@ public class NPC : MonoBehaviour, IInteractable
             StartDialogue();
         }
     }
+    
+    
+
 
     void StartDialogue()
     {
