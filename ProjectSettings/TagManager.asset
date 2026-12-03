@@ -3,15 +3,7 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags:
-  - Whirlpool
-  - Downstairs
-  - BedRoom
-<<<<<<< Updated upstream
-=======
-  - Outside
-  - Sparkle
->>>>>>> Stashed changes
+  tags: []
   layers:
   - Default
   - TransparentFX
@@ -48,24 +40,6 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
-    locked: 0
-  - name: Ground
-    uniqueID: 3817110979
-    locked: 0
-  - name: WalkInFront
-    uniqueID: 3528669703
-    locked: 0
-  - name: Collision
-    uniqueID: 3224598711
-    locked: 0
-  - name: Player
-    uniqueID: 1045109503
-    locked: 0
-  - name: WalkBehind
-    uniqueID: 2955847873
-    locked: 0
-  - name: Decor
-    uniqueID: 3580451733
     locked: 0
   m_RenderingLayers:
   - Default
