@@ -9,8 +9,9 @@ public class Player : MonoBehaviour
     GameObject Scene1;
 GameObject Scene2;
     GameObject Scene3;
-    GameObject Friend;
+    GameObject Friend,Light;
     popup pop1;
+    Camera Camerapos;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -29,6 +30,10 @@ GameObject Scene2;
         if (Obref!=null)
         {
             pop1=Obref.GetComponent<popup>();
+        }
+        if (sceneName == "FinalRoom")
+        {
+            Light=GameObject.Find("Circle");
         }
         Friend=GameObject.Find("Friend");
             Scene1 = GameObject.Find("S1");
@@ -78,7 +83,7 @@ GameObject Scene2;
     // Update is called once per frame
     void Update()
     {
-       
+       //Light.transform.posit
     }
     
     private void OnTriggerEnter2D(Collider2D collision)

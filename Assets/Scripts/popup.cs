@@ -39,7 +39,7 @@ public class popup : MonoBehaviour
     public void MoveIn()
     {
         //skillpos.anchoredPosition=new Vector2(0f,0f);
-        //StartCoroutine(Skillcheck(1f));
+        StartCoroutine(Skillcheck(1f,1f));
         if (sceneName == "OutsideScene")
         {
             System.Array.Clear(textToType11, 0, textToType11.Length);
@@ -78,7 +78,7 @@ public class popup : MonoBehaviour
             playerid=HiArcRef.GetComponent<PlayerMovement>();Debug.Log(playerid);
         }
         }
-          StartCoroutine(DelayedAction());
+          //StartCoroutine(DelayedAction());
           //transform
     }
     public void MoveOut()
