@@ -9,7 +9,9 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 moveInput;
     private GameObject whirlpool;
     private Animator animator;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private bool playingFootsteps = false;
+    public float footstepSpeed = 0.5f;
+   
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -20,7 +22,7 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-        void Start()
+    void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
@@ -32,10 +34,23 @@ public class PlayerMovement : MonoBehaviour
         if (PauseController.IsGamePaused)
         {
             rb.linearVelocity = Vector2.zero;
+            animator.SetBool("isWalking", false);
+            StopFootsteps();
             return;
         }
         rb.linearVelocity = moveInput * moveSpeed;
+        animator.SetBool("isWalking", rb.linearVelocity.magnitude > 0);
+
+        if (rb.linearVelocity.magnitude > 0 && !playingFootsteps)
+        {
+            StartFootSteps();
+        }
+        else if (rb.linearVelocity.magnitude == 0)
+        {
+            StopFootsteps();
+        }
     }
+    
 
     public void Move(InputAction.CallbackContext context)
     {
@@ -51,6 +66,21 @@ public class PlayerMovement : MonoBehaviour
         moveInput = context.ReadValue<Vector2>();
         animator.SetFloat("InputX", moveInput.x);
         animator.SetFloat("InputY", moveInput.y);
+    }
+
+    void StartFootSteps()
+    {
+        playingFootsteps = true;
+        InvokeRepeating(nameof(PlayFootstep), 0f, footstepSpeed);
+    }
+    void StopFootsteps()
+    {
+        playingFootsteps = false;
+        CancelInvoke(nameof(PlayFootstep));
+    }
+    void PlayFootstep()
+    {
+        SoundEffectManager.Play("Footstep", true);
     }
 
 }
