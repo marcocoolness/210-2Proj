@@ -9,6 +9,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 moveInput;
     private GameObject whirlpool;
     private Animator animator;
+    public bool interactable;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     private void OnTriggerEnter2D(Collider2D collision)

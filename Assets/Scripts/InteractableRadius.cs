@@ -1,16 +1,18 @@
-using UnityEngine;
+ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 
-public class InteractableRadius : MonoBehaviour
+public class InteractableRadius : MonoBehaviour 
 {
-    private IInteractable interactableInRange = null;
+      private IInteractable interactableInRange = null;
     public GameObject InteractionIcon;
+    public bool interactable;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         InteractionIcon.SetActive(false);
+        interactable = false;
     }
 
     public void OnInteract(InputAction.CallbackContext context)
@@ -18,6 +20,8 @@ public class InteractableRadius : MonoBehaviour
         if (context.performed)
         {
             interactableInRange?.Interact();
+            interactable = true;
+            StartCoroutine(Idelay());
         }
     }
 
@@ -39,6 +43,11 @@ public class InteractableRadius : MonoBehaviour
             interactableInRange = null;
             InteractionIcon.SetActive(false);
         } 
+    }
+    IEnumerator Idelay()
+    {
+        yield return new WaitForSeconds(.1f);
+        interactable = false;
     }
 }
     
