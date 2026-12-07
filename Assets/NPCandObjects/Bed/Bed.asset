@@ -18,10 +18,10 @@ MonoBehaviour:
   - That nightmare was horrible
   - Ive been having that same one for awhile now
   - I hope they stop soon
-  autoProgressLines: 010100
+  autoProgressLines: 010100y
   endDialogueLines: 
   autoProgressDelay: 3
   typingSpeed: 0.05
-  voiceSound: {fileID: 0}
+  voiceSound: {fileID: 8300000, guid: c859796c7f285a5439ad07a1befceee5, type: 3}
   voicePitch: 1
   choices: []

@@ -7,7 +7,7 @@ public class Teleport : MonoBehaviour
 {
     public string sceneToLoad;
     public Animator fadeAnim;
-    public float fadeTime = .5f;
+    public float fadeTime = .6f;
 
 
 
@@ -16,6 +16,7 @@ public class Teleport : MonoBehaviour
         if(collision.gameObject.tag == "Player")
         {
             fadeAnim.Play("FadetoBlack");
+            SoundEffectManager.Play("Teleport");
             StartCoroutine(DelayFade());
             PauseController.SetPause(true);
         }

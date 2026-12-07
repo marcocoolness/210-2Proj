@@ -7,6 +7,7 @@ using UnityEngine.UI;
 public class NPC : MonoBehaviour, IInteractable
 {
     public NPCDialogue dialogueData;
+    [SerializeField] private string interactionSound;
     private DialogueController dialogueUI;
 
     private int dialogueIndex;
@@ -23,12 +24,17 @@ public class NPC : MonoBehaviour, IInteractable
     }
     public void Interact()
     {
+        
         if (isDialogueActive)
         {
             NextLine();
         }
         else
         {
+            if (!string.IsNullOrEmpty(interactionSound))
+            {
+                SoundEffectManager.Play(interactionSound);
+            }
             StartDialogue();
         }
     }
@@ -96,6 +102,7 @@ public class NPC : MonoBehaviour, IInteractable
         foreach(char letter in dialogueData.dialogueLines[dialogueIndex])
         {
             dialogueUI.SetDialogueText(dialogueUI.dialogueText.text += letter);
+            SoundEffectManager.PlayVoice(dialogueData.voiceSound, dialogueData.voicePitch);
             yield return new WaitForSeconds(dialogueData.typingSpeed);
         }
 

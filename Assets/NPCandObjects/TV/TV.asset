@@ -16,10 +16,10 @@ MonoBehaviour:
   npcPortrait: {fileID: 0}
   dialogueLines:
   - Todays forecast is a nice and sunny day, Enjoy the outside today.
-  autoProgressLines: 01
-  endDialogueLines: 01
+  autoProgressLines: 01y
+  endDialogueLines: 01y
   autoProgressDelay: 1.5
   typingSpeed: 0.05
-  voiceSound: {fileID: 0}
+  voiceSound: {fileID: 8300000, guid: c859796c7f285a5439ad07a1befceee5, type: 3}
   voicePitch: 1
   choices: []
