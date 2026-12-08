@@ -8,12 +8,14 @@ public class NPCDialogue : ScriptableObject
     public string[] dialogueLines;
     public bool[] autoProgressLines;
     public bool[] endDialogueLines;
+    public bool[] skillcheckLines;
     public float autoProgressDelay = 1.5f;
     public float typingSpeed = 0.05f;
     public AudioClip voiceSound;
     public float voicePitch = 1f;
 
     public DialogueChoice[] choices;
+    public SCspeedandtimer[] speedAndTimer;
     
 }
 
@@ -24,4 +26,12 @@ public class DialogueChoice
     public int dialogueIndex;
     public string[] choices;
     public int[] nextDialogueIndexes;
+}
+
+[System.Serializable]
+
+public class SCspeedandtimer
+{
+    public float speed;
+    public float timer;
 }

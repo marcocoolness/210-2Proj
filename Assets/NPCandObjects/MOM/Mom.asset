@@ -19,8 +19,9 @@ MonoBehaviour:
   - Did you sleep well?
   - Thats good!!
   - Im so sorry sweetie
-  autoProgressLines: 0100
-  endDialogueLines: 00000101
+  autoProgressLines: 0100y
+  endDialogueLines: 00000101y
+  skillcheckLines: 
   autoProgressDelay: 3
   typingSpeed: 0.05
   voiceSound: {fileID: 0}
@@ -30,4 +31,5 @@ MonoBehaviour:
     choices:
     - Yes
     - No
-    nextDialogueIndexes: 0200000003000000
+    nextDialogueIndexes: 0200000003000000i
+  speedAndTimer: []

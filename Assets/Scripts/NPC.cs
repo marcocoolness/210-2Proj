@@ -10,12 +10,15 @@ public class NPC : MonoBehaviour, IInteractable
     [SerializeField] private string interactionSound;
     private DialogueController dialogueUI;
 
-    private int dialogueIndex;
+    private int dialogueIndex,skillIndex;
     private bool isTyping, isDialogueActive;
+    popup Delaychecker;
 
     private void Start()
     {
         dialogueUI = DialogueController.Instance;
+        GameObject Reference=GameObject.Find("skillcheck");
+        Delaychecker=Reference.GetComponent<popup>();
     }
     
     public bool CanInteract()
@@ -46,7 +49,7 @@ public class NPC : MonoBehaviour, IInteractable
     {
         isDialogueActive = true;
         dialogueIndex = 0;
-
+        skillIndex = 0;
         
         dialogueUI.SetNPCInfo(dialogueData.npcName, dialogueData.npcPortrait);
         dialogueUI.ShowDialogueUI(true);
@@ -62,7 +65,6 @@ public class NPC : MonoBehaviour, IInteractable
             StopAllCoroutines();
             dialogueUI.SetDialogueText(dialogueData.dialogueLines[dialogueIndex]);
             isTyping = false;
-
         }
 
         dialogueUI.ClearChoices();
@@ -134,6 +136,10 @@ public class NPC : MonoBehaviour, IInteractable
     void DisplayCurrentLine()
     {
         StopAllCoroutines();
+        if (dialogueData.skillcheckLines[++skillIndex])
+        {
+        //Delaychecker.
+        }
         StartCoroutine(TypeLine());
     }
 
