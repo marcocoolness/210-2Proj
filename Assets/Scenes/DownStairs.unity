@@ -656,6 +656,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   dialogueData: {fileID: 11400000, guid: dad9d33fda986464a92b64199729fea6, type: 2}
+  interactionSound: 
 --- !u!61 &641706831
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3113,7 +3114,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4fb3369281afa94292b9f50b83701af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundEffectManager
-  sfxSlider: {fileID: 0}
 --- !u!1 &1454197386
 GameObject:
   m_ObjectHideFlags: 0
@@ -3680,6 +3680,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPC
   dialogueData: {fileID: 11400000, guid: bbbbaef11df3b4e46be32f3783ca7357, type: 2}
+  interactionSound: 
 --- !u!61 &1792248442
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4828,9 +4829,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 2017093215}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3f7d2baa27e37744e96c10da2356970c, type: 3}
+  m_Script: {fileID: 11500000, guid: 6ffd4fbb3994a9b46b4efd5e6ef03bea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  interactable: 0
+  footstepSpeed: 0.5
 --- !u!114 &2017093223
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5015,6 +5018,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractableRadius
   InteractionIcon: {fileID: 1987796811}
+  interactable: 0
 --- !u!58 &2037617710
 CircleCollider2D:
   m_ObjectHideFlags: 0

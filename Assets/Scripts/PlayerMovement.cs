@@ -9,14 +9,11 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 moveInput;
     private GameObject whirlpool;
     private Animator animator;
-<<<<<<< HEAD
     public bool interactable;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-=======
     private bool playingFootsteps = false;
     public float footstepSpeed = 0.5f;
    
->>>>>>> 07f67094fa8831f4f05b07521656ef053fe9754c
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
