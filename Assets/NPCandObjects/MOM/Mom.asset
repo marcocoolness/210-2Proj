@@ -17,17 +17,32 @@ MonoBehaviour:
   dialogueLines:
   - Hello Sweetie
   - Did you sleep well?
-  - Thats good!!
-  - Im so sorry sweetie
-  autoProgressLines: 0100
-  endDialogueLines: 00000101
+  - Thats great sweetheart, I'm making your favorite
+  - PANCAKES
+  - Im so sorry sweetie Let me know if you want to help me cook Im making your favorite...PANCAKES
+  - It'll be ready soon
+  autoProgressLines: 0100y
+  endDialogueLines: 000000000001y
   autoProgressDelay: 3
   typingSpeed: 0.05
-  voiceSound: {fileID: 0}
+  voiceSound: {fileID: 8300000, guid: 68a2f615a4528cc40ad476e6d1ad7724, type: 3}
   voicePitch: 1
   choices:
   - dialogueIndex: 1
     choices:
     - Yes
     - No
-    nextDialogueIndexes: 0200000003000000
+    nextDialogueIndexes: 0200000004000000i
+  - dialogueIndex: 2
+    choices:
+    - What?
+    nextDialogueIndexes: 03000000i
+  - dialogueIndex: 3
+    choices:
+    - Yay!
+    - Ok thanks mom
+    nextDialogueIndexes: 0500000005000000i
+  - dialogueIndex: 4
+    choices:
+    - Ok
+    nextDialogueIndexes: 05000000i
