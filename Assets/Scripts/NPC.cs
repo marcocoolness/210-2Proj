@@ -3,9 +3,13 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class NPC : MonoBehaviour, IInteractable
 {
+    //code help
+    private DialogueChoice currentChoice;
+
     public NPCDialogue dialogueData;
     [SerializeField] private string interactionSound;
     private DialogueController dialogueUI;
@@ -117,15 +121,33 @@ public class NPC : MonoBehaviour, IInteractable
 
     void DisplayChoices(DialogueChoice choice)
     {
-        for(int i = 0; i < choice.choices.Length; i++)
+        //code help
+        currentChoice = choice;
+
+        for (int i = 0; i < choice.choices.Length; i++)
         {
             int nextIndex = choice.nextDialogueIndexes[i];
             dialogueUI.CreateChoiceButton(choice.choices[i], () => ChooseOption(nextIndex));
         }
     }
-
+    //here too
     void ChooseOption(int nextIndex)
     {
+        if (currentChoice != null && currentChoice.sceneToLoad != null)
+        {
+            for (int i = 0; i < currentChoice.nextDialogueIndexes.Length; i++)
+            {
+                if (currentChoice.nextDialogueIndexes[i] == nextIndex &&
+                    i < currentChoice.sceneToLoad.Length &&
+                    !string.IsNullOrEmpty(currentChoice.sceneToLoad[i]))
+                {
+                    dialogueUI.ClearChoices();
+                    EndDialogue();
+                    SceneManager.LoadScene(currentChoice.sceneToLoad[i]);
+                    return;
+                }
+            }
+        }
         dialogueIndex = nextIndex;
         dialogueUI.ClearChoices();
         DisplayCurrentLine();

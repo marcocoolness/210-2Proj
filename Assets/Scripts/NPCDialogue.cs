@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [CreateAssetMenu(fileName = "NPCDialogue", menuName = "NPC Dialogue")]
 public class NPCDialogue : ScriptableObject
@@ -24,4 +25,5 @@ public class DialogueChoice
     public int dialogueIndex;
     public string[] choices;
     public int[] nextDialogueIndexes;
+    public string[] sceneToLoad;
 }
