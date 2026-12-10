@@ -17,16 +17,19 @@ MonoBehaviour:
   dialogueLines:
   - Should I Invite my friend over and hang or stay home alone....
   - Im going to invite My friend
-  - Im going to stay home and rot in bed
-  autoProgressLines: 00
-  endDialogueLines: 000101
+  - Stay home and play games and rot
+  autoProgressLines: 00y
+  endDialogueLines: 000101y
   autoProgressDelay: 1.5
   typingSpeed: 0.05
-  voiceSound: {fileID: 0}
+  voiceSound: {fileID: 8300000, guid: c859796c7f285a5439ad07a1befceee5, type: 3}
   voicePitch: 1
   choices:
   - dialogueIndex: 0
     choices:
     - Invite Friend
-    - Stay home
-    nextDialogueIndexes: 0100000002000000
+    - Stay home and Rot in bed
+    nextDialogueIndexes: 0100000002000000i
+    sceneToLoad:
+    - 
+    - Flappy
