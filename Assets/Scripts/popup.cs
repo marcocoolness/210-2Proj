@@ -30,6 +30,7 @@ public class popup : MonoBehaviour
         {
             playerid=HiArcRef.GetComponent<InteractableRadius>();
         }
+        isactive=false;
     }
 
     // Update is called once per frame

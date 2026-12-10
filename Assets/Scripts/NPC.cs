@@ -158,9 +158,10 @@ public class NPC : MonoBehaviour, IInteractable
     void DisplayCurrentLine()
     {
         StopAllCoroutines();
-        if (dialogueData.skillcheckLines[++skillIndex])
+        if (dialogueData.skillcheckLines[++skillIndex]==true)
         {
-        //Delaychecker.
+            dialogueData.speedAndTimer[skillIndex]
+        Delaychecker.MoveIn()
         }
         StartCoroutine(TypeLine());
     }
